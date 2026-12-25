@@ -21,6 +21,16 @@
         p { margin: .45rem 0 1rem; }
         a { color: #8ee7d2; text-underline-offset: .18em; overflow-wrap: anywhere; }
         a:focus-visible { outline: 2px solid #ffdb7c; outline-offset: 3px; }
+        .choice-link { display: inline-block; padding: .6rem 0; font-weight: 650; }
+        #withdraw-consent {
+            margin: 1.75rem 0; padding: 1.1rem; scroll-margin-top: 1rem;
+            background: #152435; border-left: 4px solid #8ee7d2; border-radius: 6px;
+        }
+        #withdraw-consent:target { outline: 2px solid #8ee7d2; }
+        #withdraw-consent h2 { margin-top: 0; }
+        #withdraw-consent ol { padding-left: 1.4rem; }
+        #withdraw-consent li + li { margin-top: .4rem; }
+        #withdraw-consent p:last-child { margin-bottom: 0; }
         .date { color: #c2ceda; }
         footer { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid #52606f; }
     </style>
@@ -30,6 +40,7 @@
         <a href="index.html#catch-durian-3d">Bigray Studio games</a>
         <h1>Catch Durian 3D privacy policy</h1>
         <p class="date">Last updated <time datetime="2026-12-25">December 25, 2026</time></p>
+        <a class="choice-link" href="#withdraw-consent">How to withdraw or change your ad consent</a>
         <p>Bigray Studio publishes <strong>Catch Durian 3D</strong> (also called <strong>Catch That Durian!</strong>
             or <span lang="zh-Hans">接榴莲3D</span>). This policy covers our Android, iPhone and iPad game and its support pages.
             Contact us at <a href="mailto:Bigray634@gmail.com">Bigray634@gmail.com</a>.</p>
@@ -87,15 +98,34 @@
             You can keep playing if you decline. Depending on your choices and applicable rules, you may
             still see limited ads or no ads. Declining personalization alone does not necessarily disable
             all device storage.</p>
-        <p>To revisit your choices, open the main menu, choose <strong>Settings</strong>, then
-            <strong>Ad privacy options</strong> when available. You can withdraw consent at any time.
-            This affects future processing and does not change the lawfulness of processing before withdrawal.</p>
+        <p>You can <a href="#withdraw-consent">withdraw consent or change your ad choices</a> at any time.
+            Withdrawal affects future processing and does not change the lawfulness of processing before withdrawal.</p>
         <p>We rely on your request to provide game features, on consent where required for device
             access and personalized advertising, and on legitimate interests where permitted for support,
             security and fraud prevention. The consent message details the legal bases used by partners and
             lets you object where applicable. Google and other providers may process data outside your
             country. See their privacy notices for transfer safeguards, including standard contractual clauses
             where applicable.</p>
+
+        <section id="withdraw-consent" tabindex="-1" aria-labelledby="withdraw-heading">
+            <h2 id="withdraw-heading">Withdraw or change your ad consent</h2>
+            <p>To update the choice stored on your device, use the game’s privacy form.
+                Opening this page does not change your consent.</p>
+            <ol>
+                <li>Open <strong>Catch Durian 3D</strong> on the device where you made your choice.</li>
+                <li>From the main menu, open <strong>Settings</strong> and select
+                    <strong>Ad privacy options</strong> when available.</li>
+                <li>Choose <strong>Do not consent</strong> to withdraw consent, or
+                    <strong>Manage options</strong> to change individual choices.
+                    Save your choices if prompted.</li>
+            </ol>
+            <p>The option appears when Google’s consent service requires it. Versions without ads
+                do not have an ad consent form.</p>
+            <p>If you cannot access the form, you can
+                <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20-%20Withdraw%20ad%20consent&amp;body=I%20want%20to%20withdraw%20my%20ad%20consent%20for%20Catch%20Durian%203D.%20Please%20help%20me%20update%20my%20choices.">send a consent withdrawal request to Bigray Studio</a>
+                at Bigray634@gmail.com. Emailing us does not automatically update the choice on your device.
+                Please do not send passwords or advertising IDs.</p>
+        </section>
 
         <h2>Sharing, ratings and support</h2>
         <p>Share opens the system share sheet with a game link and an invitation or score summary.
