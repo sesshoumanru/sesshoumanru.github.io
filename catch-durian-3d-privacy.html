@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How Catch Durian 3D uses motion data, scores and ad information on Android, iPhone and iPad, and how to change or withdraw your choices.">
     <title>Catch Durian 3D privacy policy | Bigray Studio</title>
     <style>
         * { box-sizing: border-box; }
@@ -14,145 +15,241 @@
         main {
             max-width: 45rem; margin: clamp(.75rem, 4vw, 2.5rem) auto;
             padding: clamp(1.25rem, 5vw, 3rem); background: #1f2937; border-radius: 14px;
+            overflow-wrap: anywhere;
         }
-        h1, h2 { color: #f9fafb; line-height: 1.22; }
+        h1, h2, h3, strong { color: #f9fafb; }
+        h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
         h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 1.1rem 0 .5rem; }
-        h2 { font-size: 1.28rem; margin: 1.8rem 0 .35rem; }
+        h2 { font-size: 1.32rem; margin: 1.95rem 0 .5rem; }
+        h3 { font-size: 1.1rem; margin: 1.35rem 0 .4rem; }
         p { margin: .45rem 0 1rem; }
+        ul, ol { padding-left: 1.35rem; margin: .55rem 0 1rem; }
+        li + li { margin-top: .5rem; }
         a { color: #8ee7d2; text-underline-offset: .18em; overflow-wrap: anywhere; }
+        a:hover { color: #c8fff2; }
         a:focus-visible { outline: 2px solid #ffdb7c; outline-offset: 3px; }
-        .choice-link { display: inline-block; padding: .6rem 0; font-weight: 650; }
-        #withdraw-consent {
-            margin: 1.75rem 0; padding: 1.1rem; scroll-margin-top: 1rem;
+        [id] { scroll-margin-top: 1.25rem; }
+        .topline, footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: .5rem 1rem;
+        }
+        .topline a, nav a, footer a { display: inline-block; padding: .32rem 0; }
+        .date { color: #c2ceda; font-size: .94rem; }
+        nav {
+            display: flex; flex-wrap: wrap; gap: .1rem 1.15rem;
+            padding: .75rem 0; margin: 1.2rem 0 1.5rem;
+            border-block: 1px solid #52606f; font-size: .98rem;
+        }
+        .choice-link { font-weight: 700; }
+        .notice {
+            margin: 1.8rem 0; padding: 1.15rem;
             background: #152435; border-left: 4px solid #8ee7d2; border-radius: 6px;
         }
-        #withdraw-consent:target { outline: 2px solid #8ee7d2; }
-        #withdraw-consent h2 { margin-top: 0; }
-        #withdraw-consent ol { padding-left: 1.4rem; }
-        #withdraw-consent li + li { margin-top: .4rem; }
-        #withdraw-consent p:last-child { margin-bottom: 0; }
-        .date { color: #c2ceda; }
+        .notice:target { outline: 2px solid #8ee7d2; }
+        .notice h2 { margin-top: 0; }
+        .notice p:last-child { margin-bottom: 0; }
         footer { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid #52606f; }
+        @media (max-width: 32rem) {
+            main { margin: 0 auto; border-radius: 0; }
+            .notice { padding: 1rem; }
+            nav { column-gap: 1rem; }
+        }
+        @media print {
+            html { color-scheme: light; }
+            body, main, .notice { color: #111; background: white; }
+            main { margin: 0; padding: 0; max-width: none; }
+            h1, h2, h3, a, strong, .date { color: #111; }
+            h2, h3 { break-after: avoid; }
+            .topline, nav, footer { display: none; }
+        }
     </style>
 </head>
 <body>
-    <main>
-        <a href="index.html#catch-durian-3d">Bigray Studio games</a>
+    <main id="top">
+        <div class="topline">
+            <a href="index.html#catch-durian-3d">Bigray Studio games</a>
+            <a href="catch-durian-3d-support.html">Support</a>
+        </div>
         <h1>Catch Durian 3D privacy policy</h1>
-        <p class="date">Last updated <time datetime="2026-12-25">December 25, 2026</time></p>
-        <a class="choice-link" href="#withdraw-consent">How to withdraw or change your ad consent</a>
-        <p>Bigray Studio publishes <strong>Catch Durian 3D</strong> (also called <strong>Catch That Durian!</strong>
-            or <span lang="zh-Hans">接榴莲3D</span>). This policy covers our Android, iPhone and iPad game and its support pages.
-            Contact us at <a href="mailto:Bigray634@gmail.com">Bigray634@gmail.com</a>.</p>
-        <p><strong>Which version do you play?</strong> The original iPhone and iPad release (1.0, build 168)
-            and Android build 170 contain no advertising SDK. Those builds do not send data to AdMob.
-            The advertising sections below apply to Android builds with ads and to any future iPhone or
-            iPad release that includes AdMob.</p>
+        <p class="date">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+        <nav aria-label="Privacy topics">
+            <a class="choice-link" href="#withdraw-consent">Withdraw or change ad consent</a>
+            <a href="#tracking">Apple tracking permission</a>
+            <a href="#advertising">Ads and revivals</a>
+            <a href="#rights">Your rights</a>
+        </nav>
 
-        <h2>Playing on your device</h2>
-        <p>No studio account is required. We use your device’s motion sensors to recognize a flick or turn.
-            The game processes those readings locally and does not send them to the studio, advertising
-            partners or leaderboard services. Your scores, tutorial progress, language, sound, vibration
-            and rating prompt preferences are saved locally. Bigray Studio does not run a gameplay server.</p>
+        <p>Bigray Studio publishes <strong>Catch Durian 3D</strong>, also called <strong>Catch That Durian!</strong>
+            or <span lang="zh-Hans">接榴莲3D</span>. This policy covers the game on Android, iPhone and iPad
+            and the pages we use to support it. For privacy questions, contact
+            <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20privacy">Bigray634@gmail.com</a>.</p>
+        <p><strong>Which version do you play?</strong> The original iPhone and iPad release
+            (1.0, build 168) and Android build 170 contain no advertising SDK and send no data to
+            AdMob. The advertising sections below apply to versions that include Google AdMob.
+            The iPhone and iPad revival feature described here applies to ad-supported versions
+            of 2.0 that offer it.</p>
 
-        <h2>Leaderboards</h2>
-        <p><strong>Apple Game Center.</strong> The game checks your sign-in status. If signed in, it can submit
-            your highest eligible coin score under your Game Center identity. A game-specific player ID
-            separates pending scores on the device. Opening the leaderboard and signing in can submit a score
-            earned while signed out. Sign out of Game Center in Settings to stop future submissions.
+        <h2 id="gameplay">Playing on your device</h2>
+        <p>You can play without a Bigray Studio account. The game uses motion sensor readings to
+            recognize your wrist movement. It processes the readings on your device and does not
+            send them to Bigray Studio, advertising partners or leaderboard services.</p>
+        <p>The game saves your scores, tutorial progress, language, sound, vibration and rating
+            prompt preferences on your device. It keeps track of your team, coins and any revival
+            during the current run. Bigray Studio does not operate a gameplay server.</p>
+
+        <h2 id="leaderboards">Leaderboards</h2>
+        <p><strong>iPhone and iPad.</strong> The game checks your Game Center sign-in status.
+            When signed in, it can submit your best eligible single-run coin total to Apple under
+            your Game Center profile. A game-specific player ID keeps pending scores separate on your
+            device. Opening the leaderboard and signing in can also submit a score earned while signed out.
+            You can sign out in Game Center settings to stop future submissions.
             See <a href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center &amp; Privacy</a>.</p>
-        <p><strong>Android.</strong> Local rankings stay on your device. In builds with Google Play Games
-            Services enabled, Google may authenticate your Play Games profile and receive your best score
-            for the online leaderboard. You can manage your profile and sign-in in Google Play Games.
-            See <a href="https://support.google.com/googleplay/answer/9130646">Manage Play Games data</a>.</p>
-        <p>You can play without joining an online leaderboard. Apple or Google hosts online scores.
-            Other players may see your score, player name and profile image according to your profile settings.</p>
+        <p>In the team mode in version 2.0, clocking out or finishing a run normally saves your
+            result. Coins earned before and after a revival count toward the same total. Your best
+            coin total determines your record. The catch count is shown for information.</p>
+        <p><strong>Android.</strong> Local rankings stay on your device. In versions with Google Play
+            Games Services enabled, Google may authenticate your Play Games profile and receive your
+            best score for the online leaderboard. You can manage your profile and sign-in in Google
+            Play Games. See <a href="https://support.google.com/googleplay/answer/9130646">Manage Play Games data</a>.</p>
+        <p>Online leaderboards are optional. Apple or Google hosts online scores. Other players
+            may see your score, player name and profile image according to the service and your profile settings.</p>
 
-        <h2>Advertising, device storage and consent</h2>
-        <p>Ad-supported builds use Google AdMob for banners and full-screen ads between rounds.
-            Google’s User Messaging Platform (UMP) checks which privacy choices apply to you.
-            This check may send Google your IP address, app and device details, language and prior consent
-            status before an ad is requested. Your choices are stored on your device and communicated to
-            Google and relevant advertising partners.</p>
-        <p>Google and its advertising partners may store or read information on your device using SDK
-            storage, cookies in web content and similar technologies. Depending on your settings, they
-            may collect and share the following information:</p>
+        <h2 id="advertising">Ads and team revivals</h2>
+        <p>Ad-supported versions use Google AdMob. You may see banners on menus or result screens
+            and full-screen ads during breaks in play, such as after reaching a catch milestone.
+            On Android, a full-screen ad may also appear at the end of a run.</p>
+        <p><strong>Optional rewarded ads on iPhone and iPad.</strong> When the last teammate is out,
+            you may be offered an ad to bring all three teammates back once in that run. If you choose
+            to watch, the ad service tells the game whether you earned the reward. The game uses that
+            result to grant the revival once. You can end the run and keep the coins already earned
+            if you decline the offer, no ad is available or you leave before earning the reward.
+            You never have to allow tracking to play or earn an available reward.</p>
+
+        <h2 id="ad-data">What information advertising services use</h2>
+        <p>Google’s User Messaging Platform (UMP) checks which privacy choices apply to you. Before
+            an ad request, this check may send Google your IP address, app and device details, language
+            and previous consent status. Your choices are stored on your device and communicated to
+            Google and the relevant advertising partners.</p>
+        <p>Google and its advertising partners may read or store information on your device through
+            their software, cookies in web content and similar technologies. The information they
+            collect or share depends on your settings, permissions and the features in use.</p>
         <ul>
-            <li>IP address and approximate region inferred from it, device model, OS, app version and language.</li>
-            <li>Device, app or account identifiers, including the Android advertising ID or, where allowed
-                on Apple devices, the advertising identifier (IDFA).</li>
-            <li>App launches, ad impressions, taps and video views, crash logs and performance diagnostics.</li>
+            <li>Your IP address, approximate location inferred from it, device model, operating system,
+                language and app version. Where permitted, approximate location may also come from
+                device location services if the app has access.</li>
+            <li>Device, app and account identifiers, including the Android advertising ID and,
+                with the required permission on Apple devices, the identifier for advertisers (IDFA).</li>
+            <li>App launches, ads shown, taps, video views and interactions with ads, including
+                whether a rewarded ad was completed.</li>
+            <li>Crash logs and diagnostics such as loading times and performance information.</li>
         </ul>
-        <p>These data help deliver, limit and measure ads, evaluate performance, diagnose problems and
-            prevent fraud. Where permitted and with consent when required, partners may personalize ads.
-            See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps</a>,
-            <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and
-            <a href="https://myadcenter.google.com/">My Ad Center</a>. You can also manage advertising identifiers
-            in Android privacy settings. On Apple devices, tracking across other companies’ apps or websites
-            requires separate permission under App Tracking Transparency. Manage it in Settings under
-            Privacy &amp; Security, then Tracking.</p>
+        <p>These services use this information to deliver ads, manage how often you see them,
+            measure results, improve performance, detect fraud and troubleshoot problems.
+            Where permitted and with consent when required, partners may use information about
+            your interests or past activity to personalize ads.</p>
+        <p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps</a>
+            and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. You can
+            review Google ad preferences in <a href="https://myadcenter.google.com/">My Ad Center</a>.
+            On Android, you can also manage your advertising ID in device privacy settings.</p>
 
-        <h2>European Economic Area, United Kingdom and Switzerland</h2>
-        <p>Where required, a message lets you consent, decline or manage purposes and partners before
-            ads are requested. Review the partner list and each partner’s disclosures in the message.
-            You can keep playing if you decline. Depending on your choices and applicable rules, you may
-            still see limited ads or no ads. Declining personalization alone does not necessarily disable
-            all device storage.</p>
-        <p>You can <a href="#withdraw-consent">withdraw consent or change your ad choices</a> at any time.
-            Withdrawal affects future processing and does not change the lawfulness of processing before withdrawal.</p>
-        <p>We rely on your request to provide game features, on consent where required for device
-            access and personalized advertising, and on legitimate interests where permitted for support,
-            security and fraud prevention. The consent message details the legal bases used by partners and
-            lets you object where applicable. Google and other providers may process data outside your
-            country. See their privacy notices for transfer safeguards, including standard contractual clauses
-            where applicable.</p>
+        <h2 id="tracking">Apple tracking permission on iPhone and iPad</h2>
+        <p>In versions that use AdMob, you may see Apple’s App Tracking Transparency (ATT) prompt.
+            Where a regional privacy choice is required, the game asks for that choice first.
+            Only with Apple tracking permission and any other required consent may the game’s
+            advertising partners use the IDFA or link activity across other companies’ apps and
+            websites for targeted advertising or ad measurement.</p>
+        <p>If you decline or tracking is restricted, the game does not use the IDFA or track you
+            across other companies’ apps and websites. You can keep playing. Ads may still be
+            available under your privacy choices. You can change the Apple permission in
+            <strong>Settings → Privacy &amp; Security → Tracking</strong> if available.
+            See <a href="https://support.apple.com/en-us/102420">Apple’s tracking controls</a>.</p>
+        <p>Apple’s tracking permission and the game’s ad consent form are separate.
+            Review both settings if you want to change both choices.</p>
 
-        <section id="withdraw-consent" tabindex="-1" aria-labelledby="withdraw-heading">
+        <h2 id="europe">European Economic Area, United Kingdom and Switzerland</h2>
+        <p>Where required, the privacy message lets you consent, decline or manage the purposes
+            and partners involved before the game requests ads. You can review each partner’s
+            disclosures and legal bases in the message. You may keep playing if you decline.
+            Depending on your choices and applicable rules, you may see non-personalized ads,
+            limited ads or no ads. Turning off personalization alone may still allow device storage
+            for other permitted purposes.</p>
+        <p>We process information as needed to provide the game features you request. We rely
+            on consent for device access and personalized ads where required, and on legitimate
+            interests where permitted for support, security and fraud prevention. Where a partner
+            relies on legitimate interests, you can object as applicable through the privacy options
+            or by contacting that partner.</p>
+        <p>Google and other providers may process information outside your country. Their privacy
+            notices describe the safeguards they use, such as standard contractual clauses where
+            applicable. See <a href="https://policies.google.com/privacy/frameworks">Google’s data transfer frameworks</a>.</p>
+
+        <section class="notice" id="withdraw-consent" tabindex="-1" aria-labelledby="withdraw-heading">
             <h2 id="withdraw-heading">Withdraw or change your ad consent</h2>
-            <p>To update the choice stored on your device, use the game’s privacy form.
-                Opening this page does not change your consent.</p>
+            <p>You can change your choices at any time. Use the game on the device where you made
+                your choice. Opening this page alone does not change it.</p>
             <ol>
-                <li>Open <strong>Catch Durian 3D</strong> on the device where you made your choice.</li>
-                <li>From the main menu, open <strong>Settings</strong> and select
-                    <strong>Ad privacy options</strong> when available.</li>
+                <li>Open <strong>Catch Durian 3D</strong> and go to the main menu.</li>
+                <li>Open <strong>Settings</strong> and select <strong>Ad privacy options</strong>
+                    when available.</li>
                 <li>Choose <strong>Do not consent</strong> to withdraw consent, or
-                    <strong>Manage options</strong> to change individual choices.
-                    Save your choices if prompted.</li>
+                    <strong>Manage options</strong> to change individual choices. Save if prompted.</li>
             </ol>
-            <p>The option appears when Google’s consent service requires it. Versions without ads
-                do not have an ad consent form.</p>
-            <p>If you cannot access the form, you can
-                <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20-%20Withdraw%20ad%20consent&amp;body=I%20want%20to%20withdraw%20my%20ad%20consent%20for%20Catch%20Durian%203D.%20Please%20help%20me%20update%20my%20choices.">send a consent withdrawal request to Bigray Studio</a>
-                at Bigray634@gmail.com. Emailing us does not automatically update the choice on your device.
-                Please do not send passwords or advertising IDs.</p>
+            <p>The option appears when Google’s consent service requires it. Ad-free versions
+                have no ad consent form. For the separate Apple system setting, see
+                <a href="#tracking">Apple tracking permission</a>.</p>
+            <p>Withdrawal applies to future processing and does not affect the lawfulness of earlier
+                processing based on your consent.</p>
+            <p>If you cannot use the form, you can
+                <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20-%20Withdraw%20ad%20consent&amp;body=I%20want%20to%20withdraw%20my%20ad%20consent%20for%20Catch%20Durian%203D.%20Please%20help%20me%20update%20my%20choices.">send a withdrawal request</a>
+                to Bigray Studio at <a href="mailto:Bigray634@gmail.com">Bigray634@gmail.com</a>.
+                Emailing us does not automatically change the settings on your device. Please leave
+                out passwords and advertising IDs.</p>
         </section>
 
-        <h2>Sharing, ratings and support</h2>
-        <p>Share opens the system share sheet with a game link and an invitation or score summary.
-            You decide whether to send it and to which app. That app’s privacy policy applies to what
-            you send. Apple and Google handle ratings and reviews through their stores.</p>
-        <p>GitHub Pages hosts this site and may log IP addresses for security. This page has no advertising
-            or analytics scripts and sets no cookies of its own.
-            See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
-            If you contact us, we and our email providers process your address, message and attachments
-            to respond. Please do not send passwords, sensitive information or children’s personal details.</p>
+        <h2 id="sharing">Sharing, reviews and support</h2>
+        <p>Sharing opens your device’s share sheet with a game link and an invitation or score
+            summary. You decide whether to send it and which app to use. That app’s privacy policy
+            applies to what you send. Apple and Google handle store ratings and reviews.</p>
+        <p>GitHub Pages hosts these pages and may log IP addresses for security. Our pages have
+            no advertising or analytics scripts and set no cookies of their own.
+            See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+        <p>If you contact support or <a href="catch-durian-3d-support.html#report-ad">report an ad</a>,
+            we and our email providers process your email address, message and any attachments
+            to respond and investigate. To help identify an ad, you can include its name and
+            approximate display time. Please remove account details, device identifiers and other
+            private information from screenshots before sending them.</p>
 
-        <h2>Security, retention and your rights</h2>
-        <p>We use local app storage for game settings, HTTPS for this site and encrypted connections
-            for Google Mobile Ads data in transit. Removing the game or clearing its app data removes local
-            records, subject to device backups. We keep support correspondence only as long as needed to
-            resolve your request, follow up or meet legal obligations.</p>
-        <p>Uninstalling does not delete scores or advertising records already held by providers.
-            Each provider manages retention and deletion under its policies.
+        <h2 id="children">Children’s privacy</h2>
+        <p>Where age restrictions apply, advertising and tracking choices may be limited.
+            Please do not send us children’s personal details in a support request.
+            If you believe a child has provided personal information to Bigray Studio,
+            contact <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20privacy">Bigray634@gmail.com</a>
+            so we can review the request and take appropriate action.</p>
+
+        <h2 id="retention">Security and retention</h2>
+        <p>Game settings and records are stored on your device. Deleting the app and its data
+            or clearing app storage removes local records, subject to device backups. This site
+            uses HTTPS. Google Mobile Ads data is encrypted in transit.</p>
+        <p>Uninstalling the game does not erase online scores or records already held by advertising
+            services. Providers manage their retention and deletion under their own policies.
             See <a href="https://privacy.apple.com/">Apple Data and Privacy</a>,
             <a href="https://myaccount.google.com/data-and-privacy">Google Account data controls</a>
             and <a href="https://policies.google.com/technologies/retention">Google data retention</a>.</p>
-        <p>Depending on where you live, you may request access, correction, deletion, restriction or
-            portability, object to processing or complain to your local data protection authority.
-            For information held by Bigray Studio, or if you believe a child has sent us personal information,
-            email <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20privacy">Bigray634@gmail.com</a>
-            with the game name and enough details to locate the information. We may need to verify your request.</p>
-        <footer><a href="catch-durian-3d-support.html">Catch Durian 3D support</a></footer>
+        <p>We keep support and privacy correspondence only as long as needed to resolve your
+            request, follow up or meet legal obligations.</p>
+
+        <h2 id="rights">Your rights and privacy contact</h2>
+        <p>Depending on where you live, you may ask to access, correct, delete, restrict or
+            transfer your personal information, object to processing, withdraw consent or complain
+            to your local data protection authority. You can read about
+            <a href="https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en">your data protection rights in the EU</a>.</p>
+        <p>For information held by Bigray Studio, email
+            <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20privacy">Bigray634@gmail.com</a>.
+            Include the game name and enough detail to locate your request. We may need to verify
+            your request. Please do not send passwords or advertising IDs.</p>
+        <footer>
+            <a href="catch-durian-3d-support.html">Catch Durian 3D support</a>
+            <a href="#top">Back to top</a>
+        </footer>
     </main>
 </body>
 </html>
