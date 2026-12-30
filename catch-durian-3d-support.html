@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Get help with catching durians, finishing a run, team revivals, scores, advertising and privacy settings in Catch Durian 3D.">
     <title>Catch Durian 3D support | Bigray Studio</title>
     <style>
         * { box-sizing: border-box; }
@@ -14,47 +15,188 @@
         main {
             max-width: 45rem; margin: clamp(.75rem, 4vw, 2.5rem) auto;
             padding: clamp(1.25rem, 5vw, 3rem); background: #1f2937; border-radius: 14px;
+            overflow-wrap: anywhere;
         }
-        h1, h2 { color: #f9fafb; line-height: 1.22; }
+        h1, h2, h3, strong { color: #f9fafb; }
+        h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
         h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 1.1rem 0 .5rem; }
-        h2 { font-size: 1.28rem; margin: 1.8rem 0 .35rem; }
+        h2 { font-size: 1.32rem; margin: 1.95rem 0 .5rem; }
+        h3 { font-size: 1.1rem; margin: 1.35rem 0 .4rem; }
         p { margin: .45rem 0 1rem; }
+        ul, ol { padding-left: 1.35rem; margin: .55rem 0 1rem; }
+        li + li { margin-top: .5rem; }
         a { color: #8ee7d2; text-underline-offset: .18em; overflow-wrap: anywhere; }
+        a:hover { color: #c8fff2; }
         a:focus-visible { outline: 2px solid #ffdb7c; outline-offset: 3px; }
-        .date { color: #c2ceda; }
+        [id] { scroll-margin-top: 1.25rem; }
+        .topline, footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: .5rem 1rem;
+        }
+        .topline a, nav a, footer a { display: inline-block; padding: .32rem 0; }
+        .date { color: #c2ceda; font-size: .94rem; }
+        nav {
+            display: flex; flex-wrap: wrap; gap: .1rem 1.15rem;
+            padding: .75rem 0; margin: 1.2rem 0 1.5rem;
+            border-block: 1px solid #52606f; font-size: .98rem;
+        }
+        .choice-link { font-weight: 700; }
+        .notice {
+            margin: 1.8rem 0; padding: 1.15rem;
+            background: #152435; border-left: 4px solid #8ee7d2; border-radius: 6px;
+        }
+        .notice:target { outline: 2px solid #8ee7d2; }
+        .notice h2 { margin-top: 0; }
+        .notice p:last-child { margin-bottom: 0; }
         footer { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid #52606f; }
+        @media (max-width: 32rem) {
+            main { margin: 0 auto; border-radius: 0; }
+            .notice { padding: 1rem; }
+            nav { column-gap: 1rem; }
+        }
+        @media print {
+            html { color-scheme: light; }
+            body, main, .notice { color: #111; background: white; }
+            main { margin: 0; padding: 0; max-width: none; }
+            h1, h2, h3, a, strong, .date { color: #111; }
+            h2, h3 { break-after: avoid; }
+            .topline, nav, footer { display: none; }
+        }
     </style>
 </head>
 <body>
-    <main>
-        <a href="index.html#catch-durian-3d">Bigray Studio games</a>
+    <main id="top">
+        <div class="topline">
+            <a href="index.html#catch-durian-3d">Bigray Studio games</a>
+            <a href="catch-durian-3d-privacy.html">Privacy policy</a>
+        </div>
         <h1>Catch Durian 3D support</h1>
+        <p class="date">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
         <p>Need help with <strong>Catch Durian 3D</strong> on Android, iPhone or iPad?
-            Email <a href="mailto:sesshoumanru@hotmail.com?subject=Catch%20Durian%203D%20support">sesshoumanru@hotmail.com</a>.
-            For a bug report, include your device model, operating system version, game version, and what happened.
-            If you attach a screenshot, hide your account details first.</p>
+            The game also appears as <strong>Catch That Durian!</strong> or
+            <span lang="zh-Hans">接榴莲3D</span>. Email
+            <a href="mailto:sesshoumanru@hotmail.com?subject=Catch%20Durian%203D%20support">sesshoumanru@hotmail.com</a>.</p>
 
-        <h2>How do I catch a durian?</h2>
-        <p>Drag on the play field to move the catcher. Bring the red landing marker inside the aiming ring
-            and release your finger. When the edges of the screen flash red, flick your device with a quick
-            wrist movement. A catch closer to the center earns more stars and coins. Missing a durian ends
-            the run, and the results screen shows what went wrong.</p>
-        <p>To practice again, tap <strong>Tutorial</strong> on the main menu. Keep your device upright in portrait
-            orientation while you play.</p>
+        <nav aria-label="Support topics">
+            <a href="#catch">Catching</a>
+            <a href="#clock-out">Clocking out</a>
+            <a href="#revive">Team revival</a>
+            <a href="#scores">Scores</a>
+            <a href="#privacy">Ad choices</a>
+            <a class="choice-link" href="#report-ad">Report an ad</a>
+        </nav>
 
-        <h2>Where can I find my scores?</h2>
-        <p>On Android, tap <strong>Rankings</strong> to see the ten highest single-run coin totals stored on your device. Clearing app data can remove your records.</p>
-        <p>On iPhone and iPad, check that you’re signed in to <strong>Game Center</strong> in your device’s Settings and connected to the
-            internet. Then reopen the leaderboard from the game’s main menu. If it’s still unavailable, you can
-            keep playing and your personal best stays on your device.</p>
+        <h2 id="catch">How do I catch a durian?</h2>
+        <ol>
+            <li>Hold your device upright in portrait orientation. Drag on the play field to
+                move the catcher.</li>
+            <li>Aim for the <strong>red landing marker</strong>. Bring the marker inside the
+                aiming ring and lift your finger. The falling durian can move across the sky
+                while the marker shows where it will land.</li>
+            <li>When the screen edges flash red, give your wrist a quick flick. Keep a firm
+                grip on your device. A catch closer to the center earns more stars and coins.</li>
+        </ol>
+        <p>To practice again, tap <strong>Tutorial</strong> on the main menu.</p>
 
-        <h2>How do I change sound, haptics, or language?</h2>
-        <p>Open <strong>Settings</strong> from the main menu. Music and sound effects have separate volume sliders.
-            Haptic feedback can be turned off on supported phones. Language is set from the main-menu
-            settings and follows the device language by default when supported.</p>
-        <h2>How do I change my ad choices on Android?</h2>
-        <p>When available, open <strong>Settings → Ad privacy options</strong> on the main menu to review or change your choices. For more information, see <a href="catch-durian-3d-privacy.html#withdraw-consent">ad consent and withdrawal</a>.</p>
-        <footer><a href="catch-durian-3d-privacy.html">Catch Durian 3D privacy policy</a></footer>
+        <h2 id="team">What happens when I miss?</h2>
+        <p>In single-catcher versions, a miss ends the run and the game shows what went wrong.
+            In the iPhone and iPad 2.0 team mode, you start with three teammates. If one is out,
+            read the report and tap <strong>Resume</strong> to let the next teammate try.
+            You keep the coins you earned. When the last teammate is out, check the final
+            report for your next options.</p>
+
+        <h2 id="clock-out">How do I finish early and keep my score?</h2>
+        <p>In a regular iPhone or iPad 2.0 team run, choose <strong>Clock out</strong>
+            after a successful catch or on a miss report while you still have teammates.
+            Check the coin total and confirm to collect your pay and finish the run.
+            Cancel to return to the same screen and keep playing.</p>
+        <p>The option is unavailable during the tutorial. If everyone is out, follow the
+            final report to finish instead. To save your result, finish the run in the game
+            before closing the app.</p>
+
+        <section class="notice" id="revive" tabindex="-1" aria-labelledby="revive-heading">
+            <h2 id="revive-heading">Can I revive the whole team?</h2>
+            <p>In ad-supported iPhone and iPad 2.0 versions that offer revivals, you may see
+                <strong>Watch ad to revive all</strong> after all three teammates are out.
+                Watching is optional.</p>
+            <ul>
+                <li>Complete the ad’s reward requirement and return to the game. When the ad
+                    service confirms the reward, all three teammates return for the same run.
+                    You can earn this revival <strong>once per run</strong>.</li>
+                <li>Choose <strong>End run</strong> to collect the coins you have already earned.
+                    You can also finish the run if no ad is available.</li>
+            </ul>
+            <p>If everyone is out again after the revival, the run ends. All coins earned before
+                and after the revival count toward one score.</p>
+        </section>
+
+        <h2 id="ad-help">Why is there no ad, or why didn’t my team return?</h2>
+        <p>A revival is only offered in supported versions the first time all three teammates are out.
+            An ad may be unavailable because of connectivity, regional availability or an ad
+            that has not finished loading. An offer is never guaranteed.</p>
+        <p>If you leave an ad before meeting its reward requirement, you may not earn the revival.
+            If you finished the ad, close it using its own controls and return to the game.
+            You do not need to click an advertiser’s link, install anything or allow tracking
+            to earn the reward.</p>
+        <p>If the ad said you earned the reward but the team did not return,
+            <a href="mailto:sesshoumanru@hotmail.com?subject=Catch%20Durian%203D%20-%20Missing%20revival">report a missing revival</a>.
+            Include the approximate time, time zone, device model, game version and what
+            happened when you returned.</p>
+
+        <h2 id="scores">Where can I find my scores?</h2>
+        <p><strong>iPhone and iPad.</strong> Your personal best is the most coins you earned
+            in a single completed run. You can set a new record with fewer catches if you
+            earn more coins. Clocking out and finishing after a revival both count in team mode.</p>
+        <p>To check the online leaderboard, sign in to <strong>Game Center</strong> in device
+            Settings, connect to the internet and reopen <strong>Rankings</strong> from
+            the main menu. If Game Center is unavailable, you can keep playing and your
+            personal best stays on your device.</p>
+        <p><strong>Android.</strong> Tap <strong>Rankings</strong> to see the ten highest
+            single-run coin totals stored on your device. Clearing app data can remove local records.</p>
+
+        <h2 id="settings">How do I change sound, vibration or language?</h2>
+        <p>Open <strong>Settings</strong> from the main menu. Music and sound effects have separate
+            volume sliders. You can turn vibration off on supported devices. The game follows your
+            device language by default when supported. You can choose another language in Settings.</p>
+
+        <h2 id="privacy">How do I change my ad choices?</h2>
+        <p><strong>In the game on Android, iPhone or iPad.</strong> When available, open
+            <strong>Settings → Ad privacy options</strong> from the main menu. Choose
+            <strong>Do not consent</strong> to withdraw consent or <strong>Manage options</strong>
+            to change individual choices. This menu appears when required in versions that include ads.
+            See <a href="catch-durian-3d-privacy.html#withdraw-consent">how to change or withdraw ad consent</a>.</p>
+        <p><strong>Apple tracking permission.</strong> On iPhone or iPad, open the device’s
+            <strong>Settings → Privacy &amp; Security → Tracking</strong> and look for the game.
+            If your device or account restricts tracking requests, you may not see the game listed.
+            This setting is separate from the game’s ad choices.
+            <a href="catch-durian-3d-privacy.html#tracking">Learn about Apple tracking permission</a>.</p>
+        <p>You can play if you decline tracking. You may still see ads. Availability depends
+            on your choices and the ads available in your region.</p>
+
+        <section class="notice" id="report-ad" tabindex="-1" aria-labelledby="report-heading">
+            <h2 id="report-heading">How do I report an inappropriate ad?</h2>
+            <p>If the ad has a reporting option, you can use it directly. You can also
+                <a href="mailto:sesshoumanru@hotmail.com?subject=Catch%20Durian%203D%20-%20Ad%20report">report the ad to Bigray Studio</a>
+                at <strong>sesshoumanru@hotmail.com</strong>. This includes ads that seem
+                unsuitable for the game’s age rating, are misleading or are difficult to close.</p>
+            <p>Tell us what you saw, when it appeared, your time zone and whether it was a
+                banner, a full-screen break or a revival ad. Include the advertiser’s name
+                if visible. There is no need to open the ad’s destination or view it again.</p>
+            <p>Screenshots are optional. Remove personal details first. Please do not send
+                passwords, account details, advertising IDs or sensitive images.</p>
+        </section>
+
+        <h2 id="contact">Still need help?</h2>
+        <p>For game issues, email
+            <a href="mailto:sesshoumanru@hotmail.com?subject=Catch%20Durian%203D%20support">sesshoumanru@hotmail.com</a>
+            with your device model, operating system, game version and what happened.
+            If you attach a screenshot, hide account details and notifications first.</p>
+        <p>For privacy and personal data requests, contact
+            <a href="mailto:Bigray634@gmail.com?subject=Catch%20Durian%203D%20privacy">Bigray634@gmail.com</a>.</p>
+        <footer>
+            <a href="catch-durian-3d-privacy.html">Catch Durian 3D privacy policy</a>
+            <a href="#top">Back to top</a>
+        </footer>
     </main>
 </body>
 </html>
